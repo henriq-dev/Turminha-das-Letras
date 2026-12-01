@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Turminha das Letras</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Jogo educativo infantil: vogais, números e leitura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ÂNCORA: Cabeçalho fixo com marca e botão de som -->
+  <header class="topo">
+    <div class="topo__interno">
+      <p class="marca">Turminha<span> das Letras</span></p>
+      <button id="btn-som" class="btn-som" type="button" aria-pressed="true" aria-label="Desligar som">
+        <span class="btn-som__icone" aria-hidden="true">🔊</span>
+        <span class="btn-som__texto">Som ligado</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ÂNCORA: Tela 1 — Menu de níveis (Fácil → Médio → Difícil) -->
+    <section id="tela-menu" class="tela" aria-labelledby="titulo-menu">
+      <h1 id="titulo-menu" class="titulo">Vamos aprender brincando!</h1>
+      <p class="subtitulo">Comece pelas vogais e vá subindo de nível. Cada acerto de primeira vale estrela.</p>
+
+      <ol class="niveis">
+        <li>
+          <button class="cartao-nivel cartao-nivel--facil" type="button" data-nivel="vogais">
+            <span class="selo">Fácil</span>
+            <span class="cartao-nivel__letras" aria-hidden="true">A E I O U</span>
+            <span class="cartao-nivel__nome">Vogais</span>
+            <span class="cartao-nivel__desc">Descubra a vogal que começa cada palavra.</span>
+            <span class="estrelas" data-estrelas="vogais" aria-label="0 de 3 estrelas"></span>
+          </button>
+        </li>
+        <li>
+          <button class="cartao-nivel cartao-nivel--medio" type="button" data-nivel="numeros">
+            <span class="selo">Médio</span>
+            <span class="cartao-nivel__letras" aria-hidden="true">1 2 3</span>
+            <span class="cartao-nivel__nome">Números</span>
+            <span class="cartao-nivel__desc">Conte os desenhos e escolha o número.</span>
+            <span class="estrelas" data-estrelas="numeros" aria-label="0 de 3 estrelas"></span>
+          </button>
+        </li>
+        <li>
+          <button class="cartao-nivel cartao-nivel--dificil" type="button" data-nivel="leitura">
+            <span class="selo">Difícil</span>
+            <span class="cartao-nivel__letras" aria-hidden="true">BOLA</span>
+            <span class="cartao-nivel__nome">Leitura</span>
+            <span class="cartao-nivel__desc">Leia a palavra e toque no desenho certo.</span>
+            <span class="estrelas" data-estrelas="leitura" aria-label="0 de 3 estrelas"></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ÂNCORA: Tela 2 — Jogo (rodadas) -->
+    <section id="tela-jogo" class="tela" aria-labelledby="pergunta" hidden>
+      <div class="barra-jogo">
+        <button id="btn-voltar" class="btn btn--fantasma" type="button">← Níveis</button>
+        <ol id="progresso" class="progresso" aria-label="Progresso das rodadas"></ol>
+        <span id="nivel-atual" class="selo selo--pequeno"></span>
+      </div>
+
+      <article class="quadro">
+        <h2 id="pergunta" class="pergunta"></h2>
+        <div id="desafio" class="desafio"></div>
+        <button id="btn-ouvir" class="btn btn--fantasma btn--ouvir" type="button">🔈 Ouvir de novo</button>
+        <!-- ÂNCORA: Aviso quando o navegador não tem voz -->
+        <p id="aviso-som" class="aviso" role="status" hidden>A voz não está disponível neste aplicativo. Abra o jogo no Chrome ou no Safari para ouvir as perguntas. Os sons de acerto e erro continuam.</p>
+      </article>
+
+      <div id="opcoes" class="opcoes" role="group" aria-label="Escolha uma resposta"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- ÂNCORA: Tela 3 — Resultado do nível -->
+    <section id="tela-fim" class="tela tela--fim" aria-labelledby="titulo-fim" hidden>
+      <h2 id="titulo-fim" class="titulo"></h2>
+      <p id="estrelas-fim" class="estrelas estrelas--grande"></p>
+      <p id="resumo-fim" class="subtitulo"></p>
+      <div class="acoes">
+        <button id="btn-repetir" class="btn btn--principal" type="button">Jogar de novo</button>
+        <button id="btn-proximo" class="btn btn--principal btn--verde" type="button">Próximo nível →</button>
+        <button id="btn-menu" class="btn btn--fantasma" type="button">Voltar aos níveis</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Feito com HTML, CSS e JavaScript puro · Turminha das Letras</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
